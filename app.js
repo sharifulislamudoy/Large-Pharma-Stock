@@ -99,7 +99,7 @@ function draw(){
   $('list').replaceChildren(...out);$('more').hidden=r.length<=shown;
   if(base.length)$('note').textContent=r.length?fmt(r.length)+'টা প্রোডাক্ট':q.trim()?'এই নামে কিছু পাওয়া যায়নি। “নতুন প্রোডাক্ট” চেপে যোগ করতে পারেন।':tab==='bad'?'কোনো সমস্যা বাকি নেই।':tab==='in'?'এখনো কোনো স্টক যোগ হয়নি। “সব প্রোডাক্ট” থেকে শুরু করুন।':'এখানে কোনো প্রোডাক্ট নেই।';
   nums()}
-function nums(){let a=0,b=0;for(const p of prods){const t=total(p.id);if(t>0){a++;b+=t}}$('n1').textContent=fmt(a);$('n2').textContent=fmt(b)}
+function nums(){let a=0,b=0;for(const p of prods){const t=total(p.id);if(t>0){a++;b+=t}}$('n1').textContent=fmt(a);$('n2').textContent=fmt(b);window.LPCarton?.draw()}
 function toast(t,u){clearTimeout(toastT);$('tT').textContent=t;undoFn=u||null;$('tU').hidden=!u;$('toast').hidden=false;toastT=setTimeout(()=>$('toast').hidden=true,6000)}
 
 /* ---------- stock window ---------- */
@@ -107,7 +107,7 @@ function sheet(){const p=byId[cur];if(!p)return;
   $('sN').textContent=p.n;$('sM').textContent=[p.b||'কোম্পানি নেই',p.c].filter(Boolean).join(' · ');$('sT').textContent=fmt(total(cur));
   $('fix').replaceChildren(...(bad[cur]||[]).map(x=>{const d=el('div');d.append(el('span','',x.msg));if(x.to){const b=el('button','',x.to+' করুন');b.dataset.t=x.type;b.dataset.v=x.to;d.append(b)}return d}));
   $('hist').replaceChildren(...[...(items[cur]?.e||[])].reverse().map(x=>{const li=el('li'),i=el('input'),d=el('button','bad','ডিলিট');
-    i.value=x.q;i.inputMode='numeric';i.dataset.e=x.i;i.setAttribute('aria-label','পরিমাণ ঠিক করুন');d.dataset.x=x.i;li.append(el('span','',time(x.t)),i,d);return li}));
+    i.value=x.q;i.inputMode='numeric';i.dataset.e=x.i;i.setAttribute('aria-label','পরিমাণ ঠিক করুন');d.dataset.x=x.i;li.append(el('span','',time(x.t)+(window.LPCarton?.label(x.i)||'')),i,d);return li}));
   $('sA').disabled=!ready;$('sE').textContent=ready?'':'আগের ডেটা লোড হলে যোগ করা যাবে।'}
 function open(id,v){cur=id;$('qty').value=v||'';sheet();if(!$('dS').open)$('dS').showModal();$('qty').focus()}
 const num=v=>{const s=digits(v).trim();return /^\d{1,7}$/.test(s)?+s:NaN};
@@ -205,5 +205,6 @@ function voice(d){if(!d)return;const m=$('mic');m.hidden=false;let said='';
   d.onFinal(({text})=>{said+=text;put(said);d.stop()});
   d.onState(({state,reason})=>{const on=state!=='idle';m.classList.toggle('on',on);m.textContent=on?'থামুন':'বলুন';if(reason==='unavailable')m.hidden=true});
   m.onclick=()=>{if(d.active()){d.stop();return}said='';d.start({language:'en'}).catch(e=>{if(e.code==='not_granted')toast('মাইকের অনুমতি নেই। কিবোর্ডের মাইক ব্যবহার করতে পারেন।')})}}
+window.LPApp={items:()=>items,prods:()=>prods,ready:()=>ready,commit,copy,draw,el,fmt,uid}; // used by carton.js
 start();
 }

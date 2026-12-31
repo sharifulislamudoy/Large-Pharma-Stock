@@ -5,6 +5,7 @@ Phone-first stock counting app (Bangla UI) for about 4,600 products. Static page
 - Search by typing or voice (Bangla or English, spelling mistakes allowed)
 - Add quantities that keep adding up; edit or delete any entry or product
 - Sorted by category, then company
+- Cartons: close the open carton to print a slip of what went in since the last one
 - Excel export of products in stock, followed by products with a suspected brand/category problem
 - Works offline after the first visit
 
