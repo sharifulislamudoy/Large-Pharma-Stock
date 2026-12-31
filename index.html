@@ -25,6 +25,7 @@ header{background:var(--brand);color:#fff;padding:14px 16px 6px}
 header .in{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:end;justify-content:space-between}
 h1{font-size:24px;line-height:1.15;margin:0;font-weight:700}
 #save{font-size:14px;margin:2px 0 0}
+#net{background:none;border:0;padding:0;font-size:14px;text-decoration:underline;text-align:start}#net:empty{display:none}
 .nums{display:flex;gap:20px}.nums b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.nums span{font-size:14px}
 #bar{position:sticky;top:0;z-index:2;background:var(--brand);padding:8px 16px 12px}
 .find{display:flex;gap:8px}.find input{flex:1;min-height:50px;font-size:18px;border:0}
@@ -35,7 +36,7 @@ h1{font-size:24px;line-height:1.15;margin:0;font-weight:700}
 .tools select{flex:1 1 150px;width:auto}
 #note{padding:0 16px 8px;color:var(--mute);font-size:15px}
 </style>
-<header><div class="in"><div><h1>স্টক গণনা</h1><p id="save" role="status">ডেটা লোড হচ্ছে…</p></div>
+<header><div class="in"><div><h1>স্টক গণনা</h1><p id="save" role="status">ডেটা লোড হচ্ছে…</p><button id="net"></button></div>
 <div class="nums"><div><b id="n1">0</b><span>প্রোডাক্ট স্টকে</span></div><div><b id="n2">0</b><span>মোট পরিমাণ</span></div></div></div></header>
 <div id="bar"><div class="in find"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="প্রোডাক্টের নাম লিখুন বা বলুন" aria-label="প্রোডাক্ট খুঁজুন"><button id="clr" hidden>মুছুন</button><button id="mic" hidden>বলুন</button></div></div>
 <div class="in"><div class="tools"><button id="tAll" aria-pressed="true">সব প্রোডাক্ট</button><button id="tIn" aria-pressed="false">স্টকে আছে</button><button id="tBad" aria-pressed="false">সমস্যা</button><select id="ct" aria-label="ক্যাটাগরি"><option value="">সব ক্যাটাগরি</option></select><select id="co" aria-label="কোম্পানি"><option value="">সব কোম্পানি</option></select><button id="new">নতুন প্রোডাক্ট</button><button id="xl" class="go">Excel</button></div>
@@ -87,7 +88,12 @@ label{display:grid;gap:4px;font-size:15px}
 <div class="two"><button id="bkS">ব্যাকআপ নিন</button><button id="bkR">ব্যাকআপ ফেরান</button></div><input id="bkF" type="file" accept=".json,application/json" hidden>
 <p id="xS" role="status">কপি করলে Excel বা Google Sheets-এ paste করতে পারবেন।</p>
 </div></dialog>
+<dialog id="dK" aria-labelledby="kH"><div>
+<div class="top"><div><h2 id="kH">অ্যাক্সেস কোড</h2><p>কোড দিলে সব ফোনে একই স্টক দেখাবে।</p></div><button id="kX">পরে</button></div>
+<form class="add" id="kF"><input id="kI" type="password" autocomplete="current-password" aria-label="অ্যাক্সেস কোড"><button class="go">ঠিক আছে</button></form><p id="kE" role="alert"></p>
+</div></dialog>
 <div id="toast" role="status" hidden><span id="tT"></span><button id="tU">ফেরান</button></div>
+<script src="merge.js"></script>
 <script src="platform.js"></script>
 <script src="app.js"></script>
 </body></html>

@@ -1,0 +1,1 @@
+{"name":"large-pharma-stock","private":true,"version":"1.0.0","engines":{"node":"22.x"},"dependencies":{"pg":"^8.13.1"}}
