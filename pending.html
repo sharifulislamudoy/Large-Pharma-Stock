@@ -20,7 +20,7 @@ button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(-
 <style>
 .in{max-width:900px;margin:auto}
 header{background:var(--brand);color:#fff;padding:12px 16px}
-header a{color:#fff;display:inline-block;padding:8px 0;font-size:15px}
+nav{display:flex;gap:6px;margin:0 0 10px}nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center;font-weight:500}nav a[aria-current]{background:#fff;color:#1240e0;font-weight:600}header :focus-visible{outline-color:#fff}
 .big{display:flex;align-items:baseline;gap:10px;margin:2px 0}.big b{font-size:52px;line-height:1;font-variant-numeric:tabular-nums}.big span{font-size:19px;font-weight:600}
 #sub{margin:0;font-size:15px}#st{margin:6px 0 0;font-size:14px}#st.bad{background:#fff;color:#b3141d;border-radius:8px;padding:8px 12px;font-weight:600}
 #track{height:8px;border-radius:4px;background:#ffffff40;margin-top:10px;overflow:hidden}#fill{height:100%;width:0;background:#fff;transition:width .4s}
@@ -37,7 +37,7 @@ li.new{animation:f 2.5s}@keyframes f{from{background:light-dark(#c9f2d8,#17492c)
 dialog{border:0;border-radius:16px;padding:20px;width:min(92vw,420px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}dialog p{margin:0;color:var(--mute)}
 footer{height:60px}
 </style></head><body>
-<header><div class="in"><a href="./">← স্টক গণনা</a>
+<header><div class="in"><nav><a href="./">লাইভ স্টক</a><a href="pending.html" aria-current="page">এন্ট্রি বাকি</a><a href="count.html">গণনা</a></nav>
 <div class="big"><b id="n">–</b><span id="nl">প্রোডাক্টের এন্ট্রি বাকি</span></div><p id="sub"></p><div id="track"><div id="fill"></div></div><p id="st" role="status">লোড হচ্ছে…</p></div></header>
 <main class="in">
 <form class="set" id="f"><label>অর্ডার শুরু<input id="a" type="datetime-local" required></label><label>অর্ডার শেষ<input id="b" type="datetime-local" required></label><button class="go">দেখান</button></form>
@@ -47,6 +47,6 @@ footer{height:60px}
 <section><details><summary>অর্ডার ছাড়া এন্ট্রি <span id="cE"></span><small>নাম ভুল পড়ে অন্য প্রোডাক্টে এন্ট্রি হয়ে থাকতে পারে</small></summary><ul id="extra"></ul></details></section>
 <section><details><summary>পুরোনো মাইনাস <span id="cO"></span><small>এই সময়ের অর্ডারের বাইরে আগে থেকে জমে থাকা</small></summary><ul id="old"></ul></details></section>
 <footer></footer></main>
-<dialog id="k"><form id="kf"><strong>অ্যাক্সেস কোড</strong><p>স্টক অ্যাপের কোডটাই দিন।</p><input id="ki" type="password" autocomplete="current-password" aria-label="অ্যাক্সেস কোড" required><p id="ke" role="alert"></p><button class="go">ঠিক আছে</button></form></dialog>
+<script src="live.js"></script>
 <script src="pending.js"></script>
 </body></html>

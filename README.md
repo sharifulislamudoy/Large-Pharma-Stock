@@ -1,14 +1,12 @@
-# Large Pharma stock count
+# Large Pharma stock
 
-Phone-first stock counting app (Bangla UI) for about 4,600 products. Static page plus one Vercel function (`api/items.js`) and PostgreSQL.
+Phone-first app (Bangla UI). Static pages plus Vercel functions.
 
-- Search by typing or voice (Bangla or English, spelling mistakes allowed)
-- Add quantities that keep adding up; edit or delete any entry or product
-- Sorted by category, then company
-- Cartons: close the open carton to print a slip of what went in since the last one
-- Excel export of products in stock, followed by products with a suspected brand/category problem
-- Works offline after the first visit
-- `pending.html`: live list of purchases still to be entered on the shop's admin site, for the orders of a time range (read-only, needs internet)
+- `index.html`: live stock. Shows the shop admin site's own stock exactly as it is, minus included, and refreshes every 10 seconds. Search, filter, sort.
+- `pending.html`: purchases still to be entered on that site, for the orders of a time range
+- `count.html`: stock counting by hand, kept apart from the live stock (PostgreSQL, works offline, cartons, Excel, backup)
+
+The first two only read the shop's site (`lib/shop.js`); nothing is written to it.
 
 ## Data
 
@@ -20,9 +18,10 @@ Tables are created on the first request (`lp_stock_items`).
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `APP_PIN` | Access code for the app, at least 8 characters |
-| `SHOP_URL` | Shop admin site, e.g. `https://shop.example.com` (only for `pending.html`) |
+| `SHOP_URL` | Shop admin site, e.g. `https://shop.example.com` (for the live pages) |
 | `SHOP_USER`, `SHOP_PASS` | Login for that site, used on the server only |
 
+`shop-catalog.json`: category and company per SKU for the live stock page
 `products.json` rows: `[id, name, category, company, inactive]`
 `issues.json` rows: `[id, type, message, suggested value, value when flagged]`
 
