@@ -8,6 +8,7 @@ Phone-first stock counting app (Bangla UI) for about 4,600 products. Static page
 - Cartons: close the open carton to print a slip of what went in since the last one
 - Excel export of products in stock, followed by products with a suspected brand/category problem
 - Works offline after the first visit
+- `pending.html`: live list of purchases still to be entered on the shop's admin site, for the orders of a time range (read-only, needs internet)
 
 ## Data
 
@@ -19,15 +20,20 @@ Tables are created on the first request (`lp_stock_items`).
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `APP_PIN` | Access code for the app, at least 8 characters |
+| `SHOP_URL` | Shop admin site, e.g. `https://shop.example.com` (only for `pending.html`) |
+| `SHOP_USER`, `SHOP_PASS` | Login for that site, used on the server only |
 
 `products.json` rows: `[id, name, category, company, inactive]`
 `issues.json` rows: `[id, type, message, suggested value, value when flagged]`
+
+Left to enter = boxes ordered in the range that the stock, without later orders, does not cover (`pending-calc.js`).
 
 ## Run locally
 
 ```powershell
 npm install
 npx vercel dev
+node --test
 ```
 
 ## Deploy
