@@ -1,4 +1,4 @@
-const test=require('node:test'),eq=require('node:assert').deepStrictEqual;const {calc,when}=require('../pending-calc.js');
+const test=require('node:test'),eq=require('node:assert').deepStrictEqual;const {calc,when,unmerge}=require('../pending-calc.js');
 const R={from:'2027-01-01T12:00',to:'2027-01-02T12:00'};
 const s=(sku,qty,at,o)=>({sku,name:sku,qty,at,inv:'i'+at,...o}),k=(sku,qty)=>({sku,name:sku,qty}),run=x=>calc({stock:[],sells:[],buys:[],...R,...x}),left=(r,sku)=>(r.rows.find(x=>x.sku===sku)||{}).left;
 const IN='2027-01-01T20:00',AFTER='2027-01-02T13:00',BEFORE='2027-01-01T11:59';
@@ -12,3 +12,6 @@ test('cancelled and earlier orders are ignored',()=>{const r=run({stock:[k('a',0
 test('entered without an order',()=>eq(run({stock:[k('b',4)],buys:[k('b',4)]}).extra.map(x=>[x.sku,x.bought]),[['b',4]]));
 test('edges of the range belong to it',()=>eq(run({stock:[k('a',-2)],sells:[s('a',1,R.from),s('a',1,R.to)]}).rows[0].ordered,2));
 test('12-hour clock',()=>eq(['01/01/2027 12:31 AM','01/01/2027 12:26 PM','31/12/2026 11:56 PM','15/12/2026'].map(when),['2027-01-01T00:31','2027-01-01T12:26','2026-12-31T23:56','2026-12-15T00:00']));
+test('a merged invoice counts at the time of its newest old order',()=>{
+  const x=unmerge([{inv:'10',at:'2027-01-01T10:00'},{inv:'12',at:'2027-01-01T12:00'},{inv:'20',at:'2027-01-02T09:00'},{inv:'30',at:'2027-01-02T13:00',merged:[9,13]},{inv:'31',at:'2027-01-02T13:01',merged:[3,4]}],'2027-01-01T00:00');
+  eq(x.slice(3).map(y=>y.at),['2027-01-01T12:00','2027-01-01T00:00']);eq(x[2].at,'2027-01-02T09:00')});

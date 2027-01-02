@@ -12,11 +12,17 @@ function calc({stock,sells,buys,from,to}){
     const s=S.get(p.sku);
     // shortage without the orders that came after the range: those goods are not bought yet
     const short=s?Math.max(0,-(s.qty+p.after)):0,left=Math.min(p.ordered,short);
-    const o={sku:p.sku,name:p.name,stock:s?s.qty:null,ordered:p.ordered,bought:p.bought,left};
+    const o={sku:p.sku,name:p.name,stock:s?s.qty:null,ordered:p.ordered,after:p.after,bought:p.bought,left};
     if(p.ordered)rows.push(o);else if(p.bought)extra.push(o);
     if(short>left)old.push({...o,left:short-left})}
   return{orders:orders.size,rows,old,extra}}
 // '01/01/2027 12:31 AM' -> '2027-01-01T00:31'
 function when(s){const m=/^(\d\d)\/(\d\d)\/(\d{4})(?: (\d\d):(\d\d) ([AP])M)?$/.exec(String(s).trim());if(!m)throw Error('date: '+s);
   const h=m[4]?(+m[4]%12)+(m[6]==='P'?12:0):0;return`${m[3]}-${m[2]}-${m[1]}T${String(h).padStart(2,'0')}:${m[5]||'00'}`}
-module.exports={calc,when};
+// The shop dates a merged invoice at the time of the merge. Give it back the time of the newest order merged into it: that order is
+// deleted, but invoice numbers run in order, so the closest smaller number still there tells when it was made.
+// sells: [{inv,at,merged:[old numbers]}]; first: time to use when nothing that old was read
+function unmerge(sells,first){
+  const t=[...new Map(sells.filter(x=>!x.merged).map(x=>[+x.inv,x.at]))].filter(x=>x[0]).sort((a,b)=>a[0]-b[0]);
+  return sells.map(x=>{if(!x.merged)return x;const n=Math.max(...x.merged);let at=first;for(const [i,a] of t){if(i>n)break;at=a}return{...x,at:at<x.at?at:x.at}})}
+module.exports={calc,when,unmerge};

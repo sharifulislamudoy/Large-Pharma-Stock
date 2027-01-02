@@ -10,7 +10,7 @@ $('a').value=range.from;$('b').value=range.to;
 let last=null,prev=null;
 function row(x,kind,fresh){const li=document.createElement('li'),d=document.createElement('div'),s=document.createElement('strong'),m=document.createElement('small'),b=document.createElement('b'),u=document.createElement('span');
   s.textContent=x.name;
-  m.textContent=(x.ordered?`অর্ডার ${fmt(x.ordered)} · `:'')+(x.bought?`এন্ট্রি ${fmt(x.bought)} · `:'')+(x.stock==null?'বন্ধ প্রোডাক্ট, স্টক জানা যায়নি':`স্টক ${fmt(x.stock)}`);
+  m.textContent=(x.ordered?`অর্ডার ${fmt(x.ordered)} · `:'')+(x.after?`পরের অর্ডার ${fmt(x.after)} · `:'')+(x.bought?`এন্ট্রি ${fmt(x.bought)} · `:'')+(x.stock==null?'বন্ধ প্রোডাক্ট, স্টক জানা যায়নি':`স্টক ${fmt(x.stock)}`);
   b.textContent=x.stock==null?'?':fmt(kind==='left'||kind==='old'?x.left:x.bought);u.textContent=kind==='left'||kind==='old'?'বাকি':'এন্ট্রি';b.append(u);
   if(kind==='done')li.className='ok';if(fresh)li.classList.add('new');d.append(s,m);li.append(d,b);return li}
 function draw(){if(!last)return;const q=$('q').value.toLowerCase().replace(/[^a-z0-9]/g,''),hit=x=>!q||x.name.toLowerCase().replace(/[^a-z0-9]/g,'').includes(q),by=(p,r)=>p.name.localeCompare(r.name,'en',{numeric:true});
