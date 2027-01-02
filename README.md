@@ -1,6 +1,6 @@
 # Large Pharma stock
 
-Phone-first app (Bangla UI). Static pages plus Vercel functions.
+Phone-first app (Bangla UI), installable on the home screen (PWA). Static pages plus Vercel functions.
 
 - `index.html`: live stock. Shows the shop admin site's own stock exactly as it is, minus included, and refreshes every 10 seconds. Search, filter, sort.
 - `pending.html`: purchases still to be entered on that site, for the Processing and Shipped orders of a time range
