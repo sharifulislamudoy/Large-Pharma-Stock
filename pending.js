@@ -20,6 +20,7 @@ function draw(){if(!last)return;const q=$('q').value.toLowerCase().replace(/[^a-
   const boxes=left.reduce((a,x)=>a+x.left,0),need=left.length+done.length;
   $('n').textContent=fmt(left.length);$('nl').textContent=left.length||!last.rows.length?'প্রোডাক্টের এন্ট্রি বাকি':'বাকি নেই, সব এন্ট্রি হয়েছে';
   $('sub').textContent=`মোট ${fmt(boxes)} বক্স · ${fmt(last.orders)}টা অর্ডার · এন্ট্রি হয়েছে ${fmt(done.length)}টা`;
+  $('since').hidden=!last.since;
   $('fill').style.width=(need?done.length/need*100:0)+'%';
   fill('left',left.concat(unknown),'left',last.rows.length?'সব এন্ট্রি হয়ে গেছে।':'এই সময়ে কোনো অর্ডার নেই।');fill('done',done,'done','এখনো কিছু নেই।');fill('extra',last.extra.slice().sort(by),'extra','কিছু নেই।');fill('old',last.old.slice().sort((p,r)=>r.left-p.left),'old','কিছু নেই।');
   $('cD').textContent=`(${fmt(done.length)})`;$('cE').textContent=`(${fmt(last.extra.length)})`;$('cO').textContent=`(${fmt(last.old.length)})`}
