@@ -1,16 +1,18 @@
 // What still has to be entered as a purchase, for the orders of one time range. No I/O here.
-// stock: [{sku,name,qty}]  sells: [{sku,name,qty,at,cancelled,inv}]  buys: [{sku,name,qty}]  times: 'YYYY-MM-DDTHH:MM' (Bangladesh time)
+// stock: [{sku,name,qty}]  sells: [{sku,name,qty,at,inv,state}]  buys: [{sku,name,qty}]  times: 'YYYY-MM-DDTHH:MM' (Bangladesh time)
 function calc({stock,sells,buys,from,to}){
   const S=new Map(stock.map(x=>[x.sku,x])),P=new Map();
   const get=(sku,name)=>{let p=P.get(sku);if(!p)P.set(sku,p={sku,name:(S.get(sku)||{}).name||name,ordered:0,after:0,bought:0});return p};
   const orders=new Set();
-  for(const r of sells){if(r.cancelled||r.at<from)continue;const p=get(r.sku,r.name);if(r.at>to)p.after+=r.qty;else{p.ordered+=r.qty;orders.add(r.inv)}}
+  for(const r of sells){ // state: 'count' = to be entered now, 'new' = in the stock but not bought yet, anything else is left out
+    if(r.state==='new'||(r.state==='count'&&r.at>to))get(r.sku,r.name).after+=r.qty;
+    else if(r.state==='count'&&r.at>=from){get(r.sku,r.name).ordered+=r.qty;orders.add(r.inv)}}
   for(const r of buys)get(r.sku,r.name).bought+=r.qty;
   for(const x of stock)if(x.qty<0)get(x.sku,x.name);
   const rows=[],old=[],extra=[];
   for(const p of P.values()){
     const s=S.get(p.sku);
-    // shortage without the orders that came after the range: those goods are not bought yet
+    // shortage without the newer orders: those goods are not bought yet
     const short=s?Math.max(0,-(s.qty+p.after)):0,left=Math.min(p.ordered,short);
     const o={sku:p.sku,name:p.name,stock:s?s.qty:null,ordered:p.ordered,after:p.after,bought:p.bought,left};
     if(p.ordered)rows.push(o);else if(p.bought)extra.push(o);

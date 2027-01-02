@@ -35,19 +35,17 @@ li b{font-size:26px;line-height:1;color:var(--bad);font-variant-numeric:tabular-
 li.new{animation:f 2.5s}@keyframes f{from{background:light-dark(#c9f2d8,#17492c)}}
 .none{padding:20px 16px;color:var(--mute);margin:0}
 dialog{border:0;border-radius:16px;padding:20px;width:min(92vw,420px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog form{display:grid;gap:12px}dialog p{margin:0;color:var(--mute)}
-#since{margin:12px 16px 0;padding:10px 12px;background:var(--zone);border-radius:8px;font-size:15px}
 footer{height:60px}
 </style></head><body>
 <header><div class="in"><nav><a href="./">লাইভ স্টক</a><a href="pending.html" aria-current="page">এন্ট্রি বাকি</a><a href="count.html">গণনা</a></nav>
 <div class="big"><b id="n">–</b><span id="nl">প্রোডাক্টের এন্ট্রি বাকি</span></div><p id="sub"></p><div id="track"><div id="fill"></div></div><p id="st" role="status">লোড হচ্ছে…</p></div></header>
 <main class="in">
 <form class="set" id="f"><label>অর্ডার শুরু<input id="a" type="datetime-local" required></label><label>অর্ডার শেষ<input id="b" type="datetime-local" required></label><button class="go">দেখান</button></form>
-<p id="since" hidden>১ জানুয়ারি দুপুর ১২:২৭-এ স্টক জিরো করা হয়েছে। তার আগের অর্ডার এখানে গোনা হয়নি।</p>
 <input id="q" type="search" placeholder="তালিকায় নাম খুঁজুন" aria-label="তালিকায় নাম খুঁজুন" autocomplete="off">
-<section><h2>এন্ট্রি বাকি <small>অর্ডার ছিল, কিন্তু Purchase এন্ট্রি হয়নি বা কম হয়েছে</small></h2><ul id="left"></ul></section>
+<section><h2>এন্ট্রি বাকি <small>Processing আর Shipped অর্ডারের যে মালের Purchase এন্ট্রি হয়নি বা কম হয়েছে</small></h2><ul id="left"></ul></section>
 <section><details id="dD"><summary>এন্ট্রি হয়েছে <span id="cD"></span></summary><ul id="done"></ul></details></section>
 <section><details><summary>অর্ডার ছাড়া এন্ট্রি <span id="cE"></span><small>নাম ভুল পড়ে অন্য প্রোডাক্টে এন্ট্রি হয়ে থাকতে পারে</small></summary><ul id="extra"></ul></details></section>
-<section><details><summary>পুরোনো মাইনাস <span id="cO"></span><small>এই সময়ের অর্ডারের বাইরে আগে থেকে জমে থাকা</small></summary><ul id="old"></ul></details></section>
+<section><details><summary>পুরোনো মাইনাস <span id="cO"></span><small>আগের দিনের বা ডেলিভারি হয়ে যাওয়া অর্ডারের বাকি</small></summary><ul id="old"></ul></details></section>
 <footer></footer></main>
 <script src="live.js"></script>
 <script src="pending.js"></script>

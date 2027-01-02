@@ -3,7 +3,7 @@
 Phone-first app (Bangla UI). Static pages plus Vercel functions.
 
 - `index.html`: live stock. Shows the shop admin site's own stock exactly as it is, minus included, and refreshes every 10 seconds. Search, filter, sort.
-- `pending.html`: purchases still to be entered on that site, for the orders of a time range
+- `pending.html`: purchases still to be entered on that site, for the Processing and Shipped orders of a time range
 - `count.html`: stock counting by hand, kept apart from the live stock (PostgreSQL, works offline, cartons, Excel, backup)
 
 The first two only read the shop's site (`lib/shop.js`); nothing is written to it.
